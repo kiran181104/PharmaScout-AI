@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#4F46E5" />
+    
+    <!-- Inline background image and overlay using %PUBLIC_URL% (served from public/) -->
+    <style>
+      body {
+        background-image: url('%PUBLIC_URL%/background.jpg');
+        background-size: cover;
+        background-position: center center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        /* darker overlay to increase contrast so background is visible */
+        background: rgba(0,0,0,0.25);
+        pointer-events: none;
+        z-index: 0;
+      }
+      #root { position: relative; z-index: 1; }
+    </style>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <title>PharmaScout AI</title>
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
